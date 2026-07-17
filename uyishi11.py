@@ -35,27 +35,44 @@
 # bal=int(input("O`tish bali; "))
 # print(count_passing_students(lst,bal))
 # =========================================masala4
-def ends_with_gram(a:str):
-    new=[]
-    for i in a:
-        if i[-4:].lower()=='gram':
-            new.append(i)
-    return new
-a = [
-    "Telegram",
-    "proGram",
-    "Instagram",
-    "WhatsApp",
-    "YouTube",
-    "Facebook",
-    "TikTok",
-    "Python",
-    "JavaScript",
-    "Visual Studio Code",
-    "Discord",
-    "Spotify",
-    "Google Chrome",
-    "Microsoft Word",
-    "ChatGPT"
-]
-print(ends_with_gram(a))
+# def ends_with_gram(a:str):
+#     new=[]
+#     for i in a:
+#         if i[-4:].lower()=='gram':
+#             new.append(i)
+#     return new
+# a = [
+#     "Telegram",
+#     "proGram",
+#     "Instagram",
+#     "WhatsApp",
+#     "YouTube",
+#     "Facebook",
+#     "TikTok",
+#     "Python",
+#     "JavaScript",
+#     "Visual Studio Code",
+#     "Discord",
+#     "Spotify",
+#     "Google Chrome",
+#     "Microsoft Word",
+#     "ChatGPT"
+# ]
+# print(ends_with_gram(a))
+# masala 5========================================
+def get_phone_number(contacts: dict[str, str], search_name: str): 
+
+    for k,v in contacts.items():
+        if k.lower()==search_name.lower():
+            return v
+        else:
+            return 'Topilmadi'
+    
+
+contacts = { 
+    "Ali": "+998901112233", 
+    "Vali": "+998909998877", 
+    "Hasan": "+998938889900" 
+} 
+kim=input("kim kerak; ")
+print(get_phone_number(contacts,kim))
