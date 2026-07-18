@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BEXRUZ GAMES — Игровой портал</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="dark" data-accent="cyan">
+
+<canvas id="bg-particles"></canvas>
+<div id="fx-layer"></div>
+<div id="toast-stack"></div>
+<div id="confetti-layer"></div>
+
+<audio id="bgm" loop preload="none">
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/10/audio_c8e70e2926.mp3" type="audio/mpeg">
+</audio>
+
+<div class="app">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="logo-plate">
+      <div class="logo-scan"></div>
+      <div class="logo-text">
+        <span class="logo-bx">BEXRUZ</span><span class="logo-games">GAMES</span>
+      </div>
+      <div class="logo-sub">ИГРОВОЙ ПОРТАЛ v1.0</div>
+    </div>
+
+    <nav class="nav" id="main-nav">
+      <button class="nav-item active" data-section="home"><i data-ico>🏠</i><span>Главная</span></button>
+      <button class="nav-item" data-section="games"><i data-ico>🎮</i><span>Игры</span></button>
+      <button class="nav-item" data-section="profile"><i data-ico>🏆</i><span>Профиль</span></button>
+      <button class="nav-item" data-section="shop"><i data-ico>🛒</i><span>Магазин</span></button>
+      <button class="nav-item" data-section="wheel"><i data-ico>🎡</i><span>Колесо удачи</span></button>
+      <button class="nav-item" data-section="chat"><i data-ico>💬</i><span>Чат</span></button>
+      <button class="nav-item" data-section="stats"><i data-ico>📈</i><span>Статистика</span></button>
+      <button class="nav-item" data-section="settings"><i data-ico>🌙</i><span>Настройки</span></button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button id="music-toggle" class="music-btn" title="Музыка">🔇 Музыка</button>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="main-wrap">
+    <header class="topbar">
+      <div class="player-chip">
+        <div class="avatar-ring"><span id="hud-avatar">🧑‍🚀</span></div>
+        <div class="player-meta">
+          <div class="player-name" id="hud-nick">Игрок</div>
+          <div class="xp-track"><div class="xp-fill" id="hud-xpfill"></div><span class="xp-label" id="hud-lvl">LVL 1</span></div>
+        </div>
+      </div>
+      <div class="currency-chips">
+        <div class="chip coin"><span class="chip-ico">💰</span><span id="hud-coins">0</span></div>
+        <div class="chip diamond"><span class="chip-ico">💎</span><span id="hud-diamonds">0</span></div>
+      </div>
+    </header>
+
+    <main class="content" id="content">
+
+      <!-- HOME -->
+      <section class="view active" id="view-home">
+        <div class="hero">
+          <div class="hero-marquee">
+            <h1 class="hero-title">BEXRUZ <span>GAMES</span></h1>
+            <p class="hero-tag">Восемь аркад. Один профиль. Бесконечный кураж.</p>
+          </div>
+          <div class="hero-actions">
+            <button class="btn btn-primary" data-goto="games">Играть сейчас</button>
+            <button class="btn btn-ghost" data-goto="wheel">Крутить колесо 🎡</button>
+          </div>
+        </div>
+        <div class="quick-grid" id="home-quick"></div>
+      </section>
+
+      <!-- GAMES -->
+      <section class="view" id="view-games">
+        <h2 class="view-title">Игровой зал</h2>
+        <div class="games-grid" id="games-grid"></div>
+      </section>
+
+      <!-- GAME STAGE (modal-like) -->
+      <div class="stage-overlay" id="stage-overlay">
+        <div class="stage-panel">
+          <div class="stage-head">
+            <span id="stage-title">Игра</span>
+            <button id="stage-close" class="stage-close">✕</button>
+          </div>
+          <div class="stage-body" id="stage-body"></div>
+        </div>
+      </div>
+
+      <!-- PROFILE -->
+      <section class="view" id="view-profile">
+        <h2 class="view-title">Профиль игрока</h2>
+        <div class="profile-grid">
+          <div class="panel profile-card">
+            <div class="avatar-big" id="profile-avatar">🧑‍🚀</div>
+            <input id="nick-input" class="nick-input" maxlength="16" placeholder="Никнейм">
+            <div class="lvl-block">
+              <div class="xp-track big"><div class="xp-fill" id="profile-xpfill"></div></div>
+              <div class="lvl-row"><span id="profile-lvl">Уровень 1</span><span id="profile-xp">0 / 100 XP</span></div>
+            </div>
+          </div>
+          <div class="panel">
+            <h3>Достижения</h3>
+            <div class="achv-list" id="achv-list"></div>
+          </div>
+          <div class="panel">
+            <h3>Статистика игр</h3>
+            <div class="mini-stats" id="profile-mini-stats"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SHOP -->
+      <section class="view" id="view-shop">
+        <h2 class="view-title">Магазин</h2>
+        <div class="shop-tabs">
+          <button class="shop-tab active" data-tab="themes">Темы</button>
+          <button class="shop-tab" data-tab="avatars">Аватарки</button>
+          <button class="shop-tab" data-tab="effects">Эффекты</button>
+          <button class="shop-tab" data-tab="skins">Скины</button>
+        </div>
+        <div class="shop-grid" id="shop-grid"></div>
+      </section>
+
+      <!-- WHEEL -->
+      <section class="view" id="view-wheel">
+        <h2 class="view-title">Колесо удачи</h2>
+        <div class="wheel-wrap">
+          <div class="wheel-frame">
+            <svg id="wheel-svg" viewBox="0 0 400 400"></svg>
+            <div class="wheel-pointer">▼</div>
+          </div>
+          <button class="btn btn-primary" id="wheel-spin-btn">Крутить</button>
+          <div class="wheel-timer" id="wheel-timer"></div>
+        </div>
+      </section>
+
+      <!-- CHAT -->
+      <section class="view" id="view-chat">
+        <h2 class="view-title">Общий чат</h2>
+        <div class="chat-box">
+          <div class="chat-log" id="chat-log"></div>
+          <div class="chat-emojis" id="chat-emojis"></div>
+          <form class="chat-input-row" id="chat-form">
+            <input id="chat-input" autocomplete="off" placeholder="Сообщение...">
+            <button type="submit" class="btn btn-primary">➤</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- STATS -->
+      <section class="view" id="view-stats">
+        <h2 class="view-title">Статистика</h2>
+        <div class="stats-grid" id="stats-grid"></div>
+        <div class="panel">
+          <h3>Лучшие рекорды</h3>
+          <div class="records-list" id="records-list"></div>
+        </div>
+      </section>
+
+      <!-- SETTINGS -->
+      <section class="view" id="view-settings">
+        <h2 class="view-title">Настройки</h2>
+        <div class="settings-grid">
+          <div class="panel">
+            <h3>Тема оформления</h3>
+            <div class="row-toggle">
+              <button class="toggle-pill" id="theme-toggle">🌙 Тёмная</button>
+            </div>
+          </div>
+          <div class="panel">
+            <h3>Акцентный цвет</h3>
+            <div class="color-dots" id="accent-dots"></div>
+          </div>
+          <div class="panel">
+            <h3>Звук</h3>
+            <div class="row-toggle">
+              <button class="toggle-pill" id="music-toggle-2">🔇 Музыка выкл.</button>
+            </div>
+            <label class="vol-label">Громкость</label>
+            <input type="range" id="volume-slider" min="0" max="100" value="50">
+          </div>
+          <div class="panel">
+            <h3>Визуальные эффекты</h3>
+            <div class="fx-checks" id="fx-checks"></div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<script src="particles.js"></script>
+<script src="app.js"></script>
+<script src="games.js"></script>
+</body>
+</html>

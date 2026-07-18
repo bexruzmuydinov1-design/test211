@@ -82,16 +82,51 @@ import json
 #             a[i] = a[i+1]
 #     else:
 #         print(a[i]['name'])
+
+
+
+# a=[2,7,11,15]
+# b=9
+
+# for i in range(len(a)):
+#     for x in range(i + 1, len(a)):
+#         if a[i] + a[x] == b:
+#             print(i, x)
+        
+# x=121
+# if x < 0:
+#     print(False)
+
+# if str(x) == str(x)[::-1]:
+#     print(True)
+# else:
+#     print(False)
+
+
+a='IMI'
+a=list(a)
+roman = {
+    "I": 1,
+    "V": 5,
+    "X": 10,
+    "L": 50,
+    "C": 100,
+    "D": 500,
+    "M": 1000
+}
+for k,v in roman.items():
+    if k==a[0]:
+        print(v)
+
+
+
+            
+    
+    
+    
                 
 
 
-
-
-with open("kino.json") as f:
-    data=json.load(f)
-    for i in data:
-        print(i)
-                
     
 
             

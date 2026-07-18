@@ -95,3 +95,20 @@ data = [
 #         i["position"]=i["position"].replace("Assistant","Junior")
         
 # print(data)
+def get_phone_number(contacts: dict[str, str], search_name: str): 
+
+    for k,v in contacts.items():
+        if k.lower()==search_name.lower():
+            return v
+        else:
+            return 'Topilmadi'
+    
+
+contacts = { 
+    "Ali": "+998901112233", 
+    "Vali": "+998909998877", 
+    "Hasan": "+998938889900" 
+} 
+
+kim=input("kim kerak; ")
+print(get_phone_number(contacts,kim))
